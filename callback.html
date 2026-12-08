@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連携コード | Ren Kotoba Autopilot</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>連携コード</h1>
+<div id="ok" hidden>
+<p>許可ありがとうございます。下のコードをコピーして、GitHub の「connect」ワークフローの <b>code</b> 欄に貼り付けてください（数分で使えなくなります）。</p>
+<p class="code" id="code"></p>
+<p><button id="copy">コードをコピー</button> <span id="done"></span></p>
+</div>
+<div id="ng" hidden><p>コードが見つかりませんでした。もう一度、連携の手順をやり直してください。</p><p class="code" id="err"></p></div>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get("code");
+if (code) {
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = code;
+  document.getElementById("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(code); document.getElementById("done").textContent = "コピーしました"; }
+    catch (e) { document.getElementById("done").textContent = "手動で選択してコピーしてください"; }
+  };
+} else {
+  document.getElementById("ng").hidden = false;
+  document.getElementById("err").textContent = q.get("error_description") || q.get("error") || "(no code)";
+}
+</script>
+</body></html>
